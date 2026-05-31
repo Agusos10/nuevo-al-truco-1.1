@@ -89,26 +89,26 @@ export default function TeamCommunications() {
   const currentComm = COMMUNICATIONS.find(c => c.id === selectedCommId) || COMMUNICATIONS[0];
 
   return (
-    <div id="team_communications_panel" className="bg-white border border-[#d4d4c9] rounded-2xl p-5 shadow-felt animate-fade-in flex flex-col gap-5">
+    <div id="team_communications_panel" className="bg-white border border-[#CBDFF2] rounded-2xl p-5 shadow-felt animate-fade-in flex flex-col gap-5">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#d4d4c9]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#CBDFF2]">
         <div>
-          <h2 className="text-xl font-serif font-bold text-[#5A5A40] flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#5A5A40]" />
+          <h2 className="text-xl font-serif font-bold text-[#74ACDF] flex items-center gap-2">
+            <Users className="w-5 h-5 text-[#74ACDF]" />
             Códigos de Equipo (Mesa de 4 y 6)
           </h2>
-          <p className="text-xs text-[#8a8a75]">
+          <p className="text-xs text-[#475569]">
             El Truco en equipo exige una sincronización perfecta. Aprendé los códigos hablados tradicionales para guiar a tus compañeros de mesa.
           </p>
         </div>
-        <div className="flex bg-[#edece3] p-1 rounded-lg border border-[#d4d4c9] text-xs self-start sm:self-center">
+        <div className="flex bg-[#EBF4FC] p-1 rounded-lg border border-[#CBDFF2] text-xs self-start sm:self-center">
           <button
             id="switch_players_4"
             onClick={() => setPlayerCount(4)}
             className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-all ${
               playerCount === 4
-                ? 'bg-[#5A5A40] text-white shadow-xs'
-                : 'text-[#8a8a75] hover:text-[#5a5a40]'
+                ? 'bg-[#74ACDF] text-white shadow-xs'
+                : 'text-[#475569] hover:text-[#74ACDF]'
             }`}
           >
             4 Jugadores 👥
@@ -118,8 +118,8 @@ export default function TeamCommunications() {
             onClick={() => setPlayerCount(6)}
             className={`px-2.5 py-1 rounded-md font-semibold cursor-pointer transition-all ${
               playerCount === 6
-                ? 'bg-[#5A5A40] text-white shadow-xs'
-                : 'text-[#8a8a75] hover:text-[#5a5a40]'
+                ? 'bg-[#74ACDF] text-white shadow-xs'
+                : 'text-[#475569] hover:text-[#74ACDF]'
             }`}
           >
             6 Jugadores (Punta y Hacha) ⚔️
@@ -132,7 +132,7 @@ export default function TeamCommunications() {
         
         {/* Left column: List of actions */}
         <div className="lg:col-span-5 space-y-2">
-          <span className="text-[10px] font-bold text-[#8a8a75] uppercase tracking-wider block mb-2">
+          <span className="text-[10px] font-bold text-[#475569] uppercase tracking-wider block mb-2">
             Dichos y Códigos Frecuentes:
           </span>
           <div className="space-y-1.5 max-h-[360px] overflow-y-auto pr-1">
@@ -145,22 +145,22 @@ export default function TeamCommunications() {
                   onClick={() => setSelectedCommId(item.id)}
                   className={`w-full text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center gap-3 group ${
                     isSelected
-                      ? 'bg-gradient-to-r from-[#edece3] to-white border-[#5A5A40] shadow-xs'
-                      : 'bg-white border-[#d4d4c9]/70 hover:border-[#5A5A40]/50 hover:bg-[#edece3]/20'
+                      ? 'bg-gradient-to-r from-[#EBF4FC] to-white border-[#74ACDF] shadow-xs'
+                      : 'bg-white border-[#CBDFF2]/70 hover:border-[#74ACDF]/50 hover:bg-[#EBF4FC]/20'
                   }`}
                 >
                   <div className={`p-1.5 rounded-lg shrink-0 transition-colors ${
-                    isSelected ? 'bg-[#5A5A40] text-white' : 'bg-[#edece3] text-[#8a8a75] group-hover:bg-[#5A5A40]/10 group-hover:text-[#5A5A40]'
+                    isSelected ? 'bg-[#74ACDF] text-white' : 'bg-[#EBF4FC] text-[#475569] group-hover:bg-[#74ACDF]/10 group-hover:text-[#74ACDF]'
                   }`}>
                     {item.icon}
                   </div>
                   <div className="min-w-0">
                     <p className={`text-xs font-bold leading-tight truncate ${
-                      isSelected ? 'text-[#424231]' : 'text-stone-700'
+                      isSelected ? 'text-[#1E293B]' : 'text-stone-700'
                     }`}>
                       {item.phrase}
                     </p>
-                    <span className="text-[9px] uppercase tracking-wider font-mono text-[#8a8a75] block mt-0.5">
+                    <span className="text-[9px] uppercase tracking-wider font-mono text-[#475569] block mt-0.5">
                       Categoría: {item.category}
                     </span>
                   </div>
@@ -171,57 +171,57 @@ export default function TeamCommunications() {
         </div>
 
         {/* Right column: Interactive explainer */}
-        <div className="lg:col-span-7 bg-[#edece3]/25 border border-[#d4d4c9] rounded-2xl p-4.5 flex flex-col justify-between">
+        <div className="lg:col-span-7 bg-[#EBF4FC]/25 border border-[#CBDFF2] rounded-2xl p-4.5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-3.5">
-              <span className="bg-[#5A5A40]/15 text-[#5A5A40] border border-[#5A5A40]/25 text-[9.5px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono font-bold">
+              <span className="bg-[#74ACDF]/15 text-[#74ACDF] border border-[#74ACDF]/25 text-[9.5px] px-2.5 py-0.5 rounded-full uppercase tracking-wider font-mono font-bold">
                 Análisis Táctico 🧠
               </span>
-              <span className="text-[10px] text-[#8a8a75] font-serif italic">
+              <span className="text-[10px] text-[#475569] font-serif italic">
                 Formato: de a {playerCount} criollos
               </span>
             </div>
 
             {/* Simulated Chat bubble */}
-            <div className="bg-white border border-[#d4d4c9] rounded-2xl p-4 shadow-xs relative mb-4">
+            <div className="bg-white border border-[#CBDFF2] rounded-2xl p-4 shadow-xs relative mb-4">
               <div className="absolute -left-2 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-white border-b-8 border-b-transparent"></div>
-              <div className="absolute -left-2 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-[#d4d4c9] border-b-8 border-b-transparent -z-10"></div>
+              <div className="absolute -left-2 top-6 w-0 h-0 border-t-8 border-t-transparent border-r-8 border-r-[#CBDFF2] border-b-8 border-b-transparent -z-10"></div>
               
-              <div className="flex items-center gap-1.5 mb-1 text-[#5A5A40]">
+              <div className="flex items-center gap-1.5 mb-1 text-[#74ACDF]">
                 <Volume2 className="w-3.5 h-3.5 shrink-0" />
                 <span className="text-[11px] font-sans font-extrabold uppercase tracking-wider">
                   Tu Compañero dice:
                 </span>
               </div>
-              <blockquote className="text-sm font-serif font-extrabold text-[#424231] italic my-1 pb-1">
+              <blockquote className="text-sm font-serif font-extrabold text-[#1E293B] italic my-1 pb-1">
                 {currentComm.phrase}
               </blockquote>
-              <p className="text-xs text-[#8a8a75] leading-relaxed pt-1.5 border-t border-[#edece3]">
+              <p className="text-xs text-[#475569] leading-relaxed pt-1.5 border-t border-[#EBF4FC]">
                 <strong>Significado real:</strong> {currentComm.meaning}
               </p>
             </div>
 
             {/* Strategic scenarios */}
             <div className="space-y-3">
-              <div className="bg-white/50 border border-[#d4d4c9]/70 rounded-xl p-3 flex items-start gap-2.5">
-                <div className="p-1 rounded bg-[#5A5A40]/10 text-[#5A5A40] shrink-0 mt-0.5">
+              <div className="bg-white/50 border border-[#CBDFF2]/70 rounded-xl p-3 flex items-start gap-2.5">
+                <div className="p-1 rounded bg-[#74ACDF]/10 text-[#74ACDF] shrink-0 mt-0.5">
                   <HelpCircle className="w-3.5 h-3.5" />
                 </div>
                 <div>
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-stone-700">Situación típica de juego:</h4>
-                  <p className="text-xs text-[#8a8a75] mt-0.5 leading-relaxed">
+                  <p className="text-xs text-[#475569] mt-0.5 leading-relaxed">
                     {currentComm.scenario}
                   </p>
                 </div>
               </div>
 
-              <div className="bg-[#5A5A40]/5 border border-[#5A5A40]/15 rounded-xl p-3 flex items-start gap-2.5">
-                <div className="p-1 rounded bg-[#5A5A40]/10 text-[#5A5A40] shrink-0 mt-0.5">
-                  <Lightbulb className="w-3.5 h-3.5 text-[#5A5A40]" />
+              <div className="bg-[#74ACDF]/5 border border-[#74ACDF]/15 rounded-xl p-3 flex items-start gap-2.5">
+                <div className="p-1 rounded bg-[#74ACDF]/10 text-[#74ACDF] shrink-0 mt-0.5">
+                  <Lightbulb className="w-3.5 h-3.5 text-[#74ACDF]" />
                 </div>
                 <div>
-                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#5A5A40]">Tu acción sugerida (Qué deberías jugar):</h4>
-                  <p className="text-xs text-[#5A5A40] font-semibold mt-0.5 leading-relaxed">
+                  <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#74ACDF]">Tu acción sugerida (Qué deberías jugar):</h4>
+                  <p className="text-xs text-[#74ACDF] font-semibold mt-0.5 leading-relaxed">
                     {currentComm.objective}
                   </p>
                 </div>
@@ -230,7 +230,7 @@ export default function TeamCommunications() {
           </div>
 
           {/* Quick table/note about the Player Hierarchy Rules (Mano, Pie, etc) */}
-          <div className="mt-4 pt-3.5 border-t border-[#d4d4c9] text-[10.5px] text-[#8a8a75] flex items-center gap-2">
+          <div className="mt-4 pt-3.5 border-t border-[#CBDFF2] text-[10.5px] text-[#475569] flex items-center gap-2">
             <span className="text-base">👥</span>
             <p className="leading-normal">
               {playerCount === 4 ? (

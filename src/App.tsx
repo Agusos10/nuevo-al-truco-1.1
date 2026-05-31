@@ -4,159 +4,178 @@
  */
 
 import React, { useState } from 'react';
-import { Sparkles, MessageSquareCode, Award, Flame, Layers, BookOpen, ExternalLink, HelpCircle, Users } from 'lucide-react';
+import { Sparkles, Award, Flame, Layers, BookOpen, Users, Compass, PlayCircle } from 'lucide-react';
 import CardHierarchyList from './components/CardHierarchyList';
 import EnvidoCalculator from './components/EnvidoCalculator';
 import InteractiveGameFlow from './components/InteractiveGameFlow';
 import TraditionalRulesGlossary from './components/TraditionalRulesGlossary';
-import AiTrucoCoach from './components/AiTrucoCoach';
 import TeamCommunications from './components/TeamCommunications';
+import LiveGameCompanion from './components/LiveGameCompanion';
 
-type TabView = 'Flow' | 'Calculator' | 'TeamComm' | 'Hierarchy' | 'Coach' | 'Glossary';
+type TabView = 'Flow' | 'Calculator' | 'TeamComm' | 'Hierarchy' | 'Glossary';
+type MainMode = 'game' | 'study';
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabView>('Flow');
+  const [mainMode, setMainMode] = useState<MainMode>('game');
+  const [activeTab, setActiveTab] = useState<TabView>('Hierarchy');
 
   return (
-    <div className="min-h-screen bg-[#f5f5f0] text-[#424231] flex flex-col font-sans selection:bg-[#5A5A40] selection:text-white">
-      {/* Decorative Top Natural Olive Banner */}
-      <div className="h-1 bg-[#5A5A40] w-full" />
+    <div className="min-h-screen bg-[#F3F8FC] text-[#1E293B] flex flex-col font-sans selection:bg-[#74ACDF] selection:text-white">
+      {/* Decorative Top Argentine Flag Banner with Sol de Mayo */}
+      <div className="h-2 w-full flex select-none">
+        <div className="h-full bg-[#74ACDF] flex-1" />
+        <div className="h-full bg-white w-10 flex items-center justify-center relative">
+          <div className="absolute w-3 h-3 rounded-full bg-[#F6B426] animate-pulse flex items-center justify-center shadow-[0_0_8px_#F6B426]" />
+        </div>
+        <div className="h-full bg-[#74ACDF] flex-1" />
+      </div>
 
       {/* Main Container */}
-      <div className="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-9 flex flex-col gap-6">
+      <div className="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-9 flex flex-col gap-6">
         
         {/* Aesthetic Page Header */}
-        <header id="app_header" className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4.5 border-b border-[#d4d4c9]">
+        <header id="app_header" className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pb-4.5 border-b border-[#CBDFF2]">
           <div className="flex items-center gap-3">
-            {/* Visual Logo Emblem */}
-            <div className="w-12 h-12 bg-[#5A5A40] rounded-xl flex items-center justify-center font-display font-black text-2xl text-white shadow-sm transform rotate-2 select-none">
+            {/* Visual Logo Emblem - Added flag gold border */}
+            <div className="w-12 h-12 bg-[#74ACDF] rounded-xl flex items-center justify-center font-display font-black text-2xl text-white shadow-sm transform rotate-2 select-none border-[1px] border-[#F6B426]">
               ⚔️
             </div>
             <div>
-              <h1 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-[#5A5A40]">
+              <h1 className="text-2xl sm:text-3xl font-display font-extrabold tracking-tight text-[#74ACDF]">
                 Asistente de Truco
               </h1>
-              <p className="text-xs sm:text-sm text-[#8a8a75] font-serif italic">
-                Tu compañero criollo y táctico de bolsillo, diseñado para aprender y consultar mientras jugás.
+              <p className="text-xs sm:text-sm text-[#475569] font-serif italic font-medium">
+                Tu compañero criollo y táctico.
               </p>
             </div>
           </div>
-
-          {/* Quick Stats overview badge */}
-          <div className="flex gap-2 shrink-0">
-            <span className="text-[10px] sm:text-xs font-semibold bg-[#edece3] border border-[#d4d4c9] text-[#5A5A40] px-3 py-1.5 rounded-lg flex items-center gap-1.5 shadow-sm font-sans leading-none select-none">
-              ⚔️ REGLAS COMPLETAS
-            </span>
-          </div>
         </header>
 
-        {/* Global Navigation Tabs Section (Optimized for Natural Tones look) */}
-        <nav id="navigation_menu" className="grid grid-cols-2 sm:flex bg-white/70 border border-[#d4d4c9] p-1.5 rounded-2xl gap-1.5 shadow-sm overflow-x-auto">
+        {/* MODE CONTROLLER (Division clearly into Modo Juego vs Modo Estudio) */}
+        <div className="grid grid-cols-2 bg-white/80 border border-[#CBDFF2] p-1.5 rounded-2xl gap-2 shadow-sm">
           <button
-            id="nav_item_flow"
-            onClick={() => setActiveTab('Flow')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'Flow'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
+            id="mode_game_Companion"
+            onClick={() => setMainMode('game')}
+            className={`flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-extrabold transition-all duration-250 cursor-pointer select-none border-[1px] ${
+              mainMode === 'game'
+                ? 'bg-[#74ACDF] text-white border-[#F6B426] shadow-md font-black scale-[1.01]'
+                : 'text-[#475569] hover:text-[#74ACDF] hover:bg-sky-50/50 border-transparent'
             }`}
           >
-            <Layers className="w-4 h-4 shrink-0" />
-            <span>Árbol de Cantos</span>
+            <PlayCircle className="w-4 h-4 shrink-0" />
+            <span>MODO JUEGO ⚔️</span>
           </button>
 
           <button
-            id="nav_item_calculator"
-            onClick={() => setActiveTab('Calculator')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'Calculator'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
+            id="mode_study_guide"
+            onClick={() => setMainMode('study')}
+            className={`flex items-center justify-center gap-1.5 py-3 px-4 rounded-xl text-xs font-extrabold transition-all duration-250 cursor-pointer select-none border-[1px] ${
+              mainMode === 'study'
+                ? 'bg-[#74ACDF] text-white border-[#F6B426] shadow-md font-black scale-[1.01]'
+                : 'text-[#475569] hover:text-[#74ACDF] hover:bg-sky-50/50 border-transparent'
             }`}
           >
-            <Flame className="w-4 h-4 shrink-0" />
-            <span>Calculadora Envido</span>
+            <Compass className="w-4 h-4 shrink-0" />
+            <span>MODO ESTUDIO 📚</span>
           </button>
+        </div>
 
-          <button
-            id="nav_item_teamcomm"
-            onClick={() => setActiveTab('TeamComm')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'TeamComm'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
-            }`}
-          >
-            <Users className="w-4 h-4 shrink-0" />
-            <span>Códigos de Equipo (4 y 6)</span>
-          </button>
+        {/* If Modo Estudio, show inner tabs navigation */}
+        {mainMode === 'study' && (
+          <nav id="navigation_menu" className="grid grid-cols-2 sm:flex bg-white/70 border border-[#CBDFF2] p-1.5 rounded-xl gap-1.5 shadow-xs overflow-x-auto">
+            <button
+              id="nav_item_hierarchy"
+              onClick={() => setActiveTab('Hierarchy')}
+              className={`flex items-center justify-center sm:justify-start gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 select-none ${
+                activeTab === 'Hierarchy'
+                  ? 'bg-[#74ACDF]/15 text-[#74ACDF] font-extrabold border border-[#F6B426]'
+                  : 'text-[#475569] hover:text-[#74ACDF] hover:bg-white/50 border border-transparent'
+              }`}
+            >
+              <Award className="w-3.5 h-3.5 shrink-0" />
+              <span>Orden de Cartas y Señas</span>
+            </button>
 
-          <button
-            id="nav_item_hierarchy"
-            onClick={() => setActiveTab('Hierarchy')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'Hierarchy'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
-            }`}
-          >
-            <Award className="w-4 h-4 shrink-0" />
-            <span>Orden y Señas</span>
-          </button>
- 
-          <button
-            id="nav_item_glossary"
-            onClick={() => setActiveTab('Glossary')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'Glossary'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
-            }`}
-          >
-            <BookOpen className="w-4 h-4 shrink-0" />
-            <span>Códigos y Mazo</span>
-          </button>
+            <button
+              id="nav_item_calculator"
+              onClick={() => setActiveTab('Calculator')}
+              className={`flex items-center justify-center sm:justify-start gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 select-none ${
+                activeTab === 'Calculator'
+                  ? 'bg-[#74ACDF]/15 text-[#74ACDF] font-extrabold border border-[#F6B426]'
+                  : 'text-[#475569] hover:text-[#74ACDF] hover:bg-white/50 border border-transparent'
+              }`}
+            >
+              <Flame className="w-3.5 h-3.5 shrink-0" />
+              <span>Calculadora de Envido</span>
+            </button>
 
-          <button
-            id="nav_item_coach"
-            onClick={() => setActiveTab('Coach')}
-            className={`flex items-center justify-center sm:justify-start gap-1.5 py-2.5 px-3 sm:px-4.5 rounded-xl text-xs font-semibold transition-all duration-250 cursor-pointer shrink-0 select-none ${
-              activeTab === 'Coach'
-                ? 'bg-[#5A5A40] text-white shadow-sm font-bold scale-[1.01]'
-                : 'text-[#8a8a75] hover:text-[#5A5A40] hover:bg-white/50'
-            }`}
-          >
-            <MessageSquareCode className="w-4 h-4 shrink-0" />
-            <span>Entrenador de IA</span>
-            <span className={`text-[8.5px] px-1 rounded ml-1 uppercase tracking-wide leading-none font-mono ${
-              activeTab === 'Coach' ? 'bg-white text-[#5A5A40] font-bold' : 'bg-[#edece3] text-[#5A5A40] border border-[#d4d4c9]'
-            }`}>
-              IA
-            </span>
-          </button>
-        </nav>
+            <button
+              id="nav_item_flow"
+              onClick={() => setActiveTab('Flow')}
+              className={`flex items-center justify-center sm:justify-start gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 select-none ${
+                activeTab === 'Flow'
+                  ? 'bg-[#74ACDF]/15 text-[#74ACDF] font-extrabold border border-[#F6B426]'
+                  : 'text-[#475569] hover:text-[#74ACDF] hover:bg-white/50 border border-transparent'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5 shrink-0" />
+              <span>Cantos</span>
+            </button>
+
+            <button
+              id="nav_item_teamcomm"
+              onClick={() => setActiveTab('TeamComm')}
+              className={`flex items-center justify-center sm:justify-start gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 select-none ${
+                activeTab === 'TeamComm'
+                  ? 'bg-[#74ACDF]/15 text-[#74ACDF] font-extrabold border border-[#F6B426]'
+                  : 'text-[#475569] hover:text-[#74ACDF] hover:bg-white/50 border border-transparent'
+              }`}
+            >
+              <Users className="w-3.5 h-3.5 shrink-0" />
+              <span>Códigos de Equipo (4 y 6)</span>
+            </button>
+
+            <button
+              id="nav_item_glossary"
+              onClick={() => setActiveTab('Glossary')}
+              className={`flex items-center justify-center sm:justify-start gap-1.5 py-2 px-3 rounded-lg text-xs font-bold transition-all duration-200 cursor-pointer shrink-0 select-none ${
+                activeTab === 'Glossary'
+                  ? 'bg-[#74ACDF]/15 text-[#74ACDF] font-extrabold border border-[#F6B426]'
+                  : 'text-[#475569] hover:text-[#74ACDF] hover:bg-white/50 border border-transparent'
+              }`}
+            >
+              <BookOpen className="w-3.5 h-3.5 shrink-0" />
+              <span>Glosario y Reglas de Mazo</span>
+            </button>
+          </nav>
+        )}
 
         {/* Dynamic Inner Tab View */}
         <main id="view_container" className="flex-1">
-          {activeTab === 'Flow' && <InteractiveGameFlow />}
-          {activeTab === 'Calculator' && <EnvidoCalculator />}
-          {activeTab === 'TeamComm' && <TeamCommunications />}
-          {activeTab === 'Hierarchy' && <CardHierarchyList />}
-          {activeTab === 'Coach' && <AiTrucoCoach />}
-          {activeTab === 'Glossary' && <TraditionalRulesGlossary />}
+          {mainMode === 'game' ? (
+            <LiveGameCompanion />
+          ) : (
+            <>
+              {activeTab === 'Hierarchy' && <CardHierarchyList />}
+              {activeTab === 'Calculator' && <EnvidoCalculator />}
+              {activeTab === 'Flow' && <InteractiveGameFlow />}
+              {activeTab === 'TeamComm' && <TeamCommunications />}
+              {activeTab === 'Glossary' && <TraditionalRulesGlossary />}
+            </>
+          )}
         </main>
 
         {/* Informative Argentine Card Playing Traditional Footer */}
-        <footer id="app_footer" className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-5 border-t border-[#d4d4c9] text-xs text-[#8a8a75]">
+        <footer id="app_footer" className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-4 pt-5 border-t border-[#CBDFF2] text-xs text-[#475569]">
           <div className="flex items-center gap-2 text-center sm:text-left leading-normal">
-            <span>⚔️</span>
+            <span>🇦🇷</span>
             <span>
-              <strong>Asistente de Truco</strong>. Diseñado según el flujo del reglamento argentino tradicional de naipes españoles.
+              <strong>Asistente de Truco Criollo</strong>. Diseñado según el reglamento tradicional argentino. Sabiduría de "El Viejo Truquero".
             </span>
           </div>
-          <div className="flex gap-4 shrink-0">
-            <span className="font-mono font-medium text-[10.5px]">
-              V1.4 - Criollo Tradicional
+          <div className="flex gap-4 shrink-0 font-medium">
+            <span className="font-mono text-[10.5px]">
+              V2.0 - Sin IA-Offline Soberano 🧉
             </span>
           </div>
         </footer>

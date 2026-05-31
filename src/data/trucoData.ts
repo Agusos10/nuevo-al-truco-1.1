@@ -86,6 +86,7 @@ export const TRUCO_GLOSSARY = [
   { term: 'Las Negras', meaning: 'Término coloquial para referirse a las figuras: los 10, 11 y 12.' },
   { term: 'Las Perdedoras', meaning: 'Tener 29 puntos en el Envido. Históricamente considerada una puntuación engañosa porque suele perder contra manos de 30 o más.' },
   { term: 'Las Viejas', meaning: 'Tener 27 puntos de Envido (usualmente un 7 y una figura del mismo palo).' },
+  { term: 'La Parda', meaning: 'Empate de cartas del mismo nivel táctico de poder durante una de las tres manos del Truco. Altera las reglas de victoria de la ronda.' },
 ];
 
 // Dealer and Deck rules from "Mazo" node
@@ -94,6 +95,7 @@ export const MAZO_RULES = [
   { title: 'El Pie', text: 'El jugador sentado más alejado a la derecha del que reparte (juega último). En partidas grupales (de 4 o 6 personas), es el encargado de dirigir y coordinar la estrategia del equipo.' },
   { title: 'El Mazo', text: 'Se coloca siempre a la derecha del jugador que reparte (el dador).' },
   { title: 'El Reparto', text: 'El dador debe empezar a repartir las cartas una a una por el jugador sentado inmediatamente a su derecha e ir girando en sentido antihorario.' },
+  { title: 'La Parda de Baza', text: 'Si en la primera mano se empata (parda), quien gane la segunda mano gana el truco. Si la primera mano tuvo ganador pero la segunda es parda, gana quien ganó la primera baza. Si tres manos terminan en parda, se premia a "La Mano" por prioridad de asiento.' },
 ];
 
 /**

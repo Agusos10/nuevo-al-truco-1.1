@@ -25,7 +25,7 @@ export default function CardHierarchyList() {
     if (power === 1 || power === 2 || (number === 7 && (card.suit === 'Espada' || card.suit === 'Oro'))) {
       return {
         text: isSingle ? 'Carta Brava 🔥' : 'Cartas Bravas 🔥',
-        styles: 'bg-orange-50 border-orange-200 text-orange-850 font-bold'
+        styles: 'bg-[#F6B426]/15 border-[#F6B426] text-amber-800 font-bold'
       };
     }
     // 2. Good cards (3 and 2)
@@ -70,7 +70,7 @@ export default function CardHierarchyList() {
     }
     // 6. Fallback
     return {
-      text: isSingle ? 'Carta Común 🃏' : 'Cartas Comunes 🃏',
+      text: isSingle ? 'Carta Común ⚔️' : 'Cartas Comunes ⚔️',
       styles: 'bg-stone-50 border-stone-200 text-stone-600 font-medium'
     };
   };
@@ -81,7 +81,7 @@ export default function CardHierarchyList() {
       case 'Basto': return '🪵';
       case 'Oro': return '🟡';
       case 'Copa': return '🏆';
-      default: return '🃏';
+      default: return '⚔️';
     }
   };
 
@@ -117,26 +117,26 @@ export default function CardHierarchyList() {
       case 12: return "Todos los 12 👑";
       case 11: return "Todos los 11 🐴";
       case 10: return "Todos los 10 💂";
-      case 6: return "Todos los 6 🃏";
-      case 5: return "Todos los 5 🃏";
-      case 4: return "Todos los 4 🃏";
+      case 6: return "Todos los 6 ⚔️";
+      case 5: return "Todos los 5 ⚔️";
+      case 4: return "Todos los 4 ⚔️";
       default: return `Cartas de valor ${cardNumber}`;
     }
   };
 
   return (
-    <div id="card_hierarchy_panel" className="bg-white border border-[#d4d4c9] rounded-2xl p-5 shadow-felt">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#d4d4c9]">
+    <div id="card_hierarchy_panel" className="bg-white border border-[#CBDFF2] rounded-2xl p-5 shadow-felt">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#CBDFF2]">
         <div>
-          <h2 className="text-xl font-serif font-bold text-[#5A5A40] flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#5A5A40]" />
+          <h2 className="text-xl font-serif font-bold text-[#74ACDF] flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-[#74ACDF]" />
             Orden de Cartas y Sus Señas
           </h2>
-          <p className="text-xs text-[#8a8a75]">
+          <p className="text-xs text-[#475569]">
             De la más fuerte con nivel de poder 1 a la más débil con nivel de poder 14. Aprendé las señas para avisar a tu pareja de forma concisa.
           </p>
         </div>
-        <div className="text-right text-[11px] bg-[#edece3] border border-[#d4d4c9] rounded-lg py-1 px-3 text-[#5A5A40] self-start sm:self-center font-mono font-semibold">
+        <div className="text-right text-[11px] bg-[#EBF4FC] border border-[#CBDFF2] rounded-lg py-1 px-3 text-[#74ACDF] self-start sm:self-center font-mono font-semibold">
           Total: 40 Naipes - 14 Niveles
         </div>
       </div>
@@ -144,14 +144,14 @@ export default function CardHierarchyList() {
       {/* Search and Filters */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-5">
         <div className="relative md:col-span-2">
-          <Search className="absolute left-3 top-2.5 w-4.5 h-4.5 text-[#8a8a75]" />
+          <Search className="absolute left-3 top-2.5 w-4.5 h-4.5 text-[#475569]" />
           <input
             id="hierarchy_search_input"
             type="text"
             placeholder="Buscar por carta o por seña (ej: cejas, morder, espada)..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white border border-[#d4d4c9] rounded-xl py-2 pl-10 pr-4 text-xs text-[#424231] placeholder-[#8a8a75]/70 focus:outline-none focus:ring-1 focus:ring-[#5A5A40] focus:border-[#5A5A40]"
+            className="w-full bg-white border border-[#CBDFF2] rounded-xl py-2 pl-10 pr-4 text-xs text-[#1E293B] placeholder-[#475569]/70 focus:outline-none focus:ring-1 focus:ring-[#74ACDF] focus:border-[#74ACDF]"
           />
         </div>
         <div className="flex gap-1.5 overflow-x-auto pb-1 md:pb-0">
@@ -162,8 +162,8 @@ export default function CardHierarchyList() {
               onClick={() => setSelectedSuit(suit)}
               className={`px-3 py-1.5 rounded-xl text-xs font-medium cursor-pointer transition-all duration-200 shrink-0 select-none ${
                 selectedSuit === suit
-                  ? 'bg-[#5A5A40] text-white font-bold shadow-sm'
-                  : 'bg-white hover:bg-[#edece3] text-[#8a8a75] hover:text-[#5A5A40] border border-[#d4d4c9]'
+                  ? 'bg-[#74ACDF] text-white font-bold shadow-sm'
+                  : 'bg-white hover:bg-[#EBF4FC] text-[#475569] hover:text-[#74ACDF] border border-[#CBDFF2]'
               }`}
             >
               <span className="mr-1">{suit !== 'Todos' ? getSuitSymbol(suit) : '🌍'}</span>
@@ -191,19 +191,19 @@ export default function CardHierarchyList() {
               <div
                 id={`hierarchy_power_tier_${power}`}
                 key={power}
-                className={`group flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl transition-all duration-200 border gap-3 ${
+                className={`group flex flex-col sm:flex-row sm:items-center justify-between p-3 rounded-xl transition-all duration-250 border gap-3 ${
                   isTopFour 
-                    ? 'bg-gradient-to-r from-[#edece3]/50 to-white border-[#5A5A40]/30 hover:border-[#5A5A40]' 
-                    : 'bg-white border-[#d4d4c9]/70 hover:border-[#5A5A40]/30'
+                    ? 'bg-gradient-to-r from-[#EBF4FC]/50 to-white border-[#F6B426]/30 hover:border-[#F6B426]' 
+                    : 'bg-white border-[#CBDFF2]/70 hover:border-[#74ACDF]/30'
                 }`}
               >
                 {/* Power Rank & Visual Cards Card Row */}
                 <div className="flex items-center gap-3.5 flex-1 min-w-0">
-                  {/* Rank Circle */}
-                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono font-bold text-xs select-none border shrink-0 ${
+                  {/* Rank Circle - Styled with celestial blue and gold rim */}
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center font-mono font-bold text-xs select-none border-2 shrink-0 ${
                     isTopFour 
-                      ? 'bg-[#5A5A40] border-[#5A5A40] text-white shadow-md font-sans' 
-                      : 'bg-[#edece3] border-[#d4d4c9] text-[#8a8a75]'
+                      ? 'bg-[#74ACDF] border-[#F6B426] text-white shadow-md font-sans' 
+                      : 'bg-[#EBF4FC] border-[#CBDFF2] text-[#475569]'
                   }`}>
                     {power}
                   </div>
@@ -241,7 +241,7 @@ export default function CardHierarchyList() {
                   </div>
 
                   <div className="min-w-0">
-                    <h3 className="text-[13px] font-serif font-bold text-[#424231] truncate">
+                    <h3 className="text-[13px] font-serif font-bold text-[#1E293B] truncate">
                       {isSingle ? firstCard.name : getGroupTitle(firstCard.number, power)}
                       {isSingle && (
                         <span className={`ml-1.5 ${getSuitColor(firstCard.suit)}`}>
@@ -269,13 +269,13 @@ export default function CardHierarchyList() {
 
                 {/* Gesture Column */}
                 {firstCard.seña ? (
-                  <div className="mt-2 sm:mt-0 flex items-center gap-2 bg-[#edece3]/40 border border-[#d4d4c9] rounded-xl px-4 py-2 sm:max-w-[40%] w-full sm:w-auto shrink-0">
-                    <div className="p-1 rounded-lg bg-[#5A5A40]/10 text-[#5A5A40]">
-                      <Eye className="w-4 h-4 text-[#5A5A40]" />
+                  <div className="mt-2 sm:mt-0 flex items-center gap-2 bg-[#EBF4FC]/40 border border-[#CBDFF2] rounded-xl px-4 py-2 sm:max-w-[40%] w-full sm:w-auto shrink-0">
+                    <div className="p-1 rounded-lg bg-[#74ACDF]/10 text-[#74ACDF]">
+                      <Eye className="w-4 h-4 text-[#74ACDF]" />
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[9px] text-[#8a8a75] uppercase font-bold tracking-wider leading-none">Seña</div>
-                      <div className="text-[11.5px] font-medium text-[#5A5A40] truncate group-hover:text-[#424231] transition-colors">
+                      <div className="text-[9px] text-[#475569] uppercase font-bold tracking-wider leading-none">Seña</div>
+                      <div className="text-[11.5px] font-medium text-[#74ACDF] truncate group-hover:text-[#1E293B] transition-colors">
                         {firstCard.seña}
                       </div>
                     </div>
@@ -301,13 +301,30 @@ export default function CardHierarchyList() {
       </div>
 
       {/* Pro Tips on Communication */}
-      <div className="mt-4 bg-[#edece3]/30 border border-[#d4d4c9] rounded-xl p-3.5 flex items-start gap-2.5">
-        <ShieldAlert className="w-5 h-5 text-[#5A5A40] shrink-0 mt-0.5" />
+      <div className="mt-4 bg-[#EBF4FC]/30 border-y border-r border-[#CBDFF2] border-l-4 border-l-[#F6B426]/70 rounded-xl p-3.5 flex items-start gap-2.5">
+        <ShieldAlert className="w-5 h-5 text-[#74ACDF] shrink-0 mt-0.5" />
         <div>
-          <h4 className="text-xs font-bold text-[#424231] leading-snug">Consejo de Transmisión de Señas / Códigos de Mesa:</h4>
-          <p className="text-[11px] text-[#8a8a75] mt-1 leading-relaxed font-serif italic">
+          <h4 className="text-xs font-bold text-[#1E293B] leading-snug">Consejo de Transmisión de Señas / Códigos de Mesa:</h4>
+          <p className="text-[11px] text-[#475569] mt-1 leading-relaxed font-serif italic">
             Hacé la seña únicamente cuando tu compañero te esté mirando fijamente y los oponentes estén distraídos (por ejemplo, acomodando sus cartas o buscando el mate). Si arrugás la nariz, estás cantando que tenés muchísimos puntos para el envido. Cerrar ambos ojos de forma sutil significa que "no tenés nada de cartas bravas"; le avisa a tu compañero que mienta o dirija él la ronda si tiene mejores cartas.
           </p>
+        </div>
+      </div>
+
+      {/* Ley de la Parda Card (Requisito 4) */}
+      <div className="mt-3.5 bg-slate-50 border-r border-y border-[#CBDFF2] border-l-4 border-l-[#74ACDF] rounded-xl p-3.5 flex items-start gap-2.5">
+        <div className="w-5 h-5 flex items-center justify-center text-sm shrink-0 mt-0.5">⚖️</div>
+        <div>
+          <h4 className="text-xs font-bold text-[#1E293B] leading-snug">La Ley de la Parda (Empates de Cartas):</h4>
+          <p className="text-[11px] text-[#475569] mt-1 leading-relaxed font-serif italic">
+            Cuando se defienden bazas con cartas de idéntico valor en el Truco, la baza <strong>"se va parda"</strong>. El reglamento criollo dictamina:
+          </p>
+          <ul className="list-disc pl-4 mt-1.5 text-[10.5px] text-[#475569] space-y-1 font-serif">
+            <li>Si la <strong>1ra baza</strong> va parda: el equipo que adquiera la 2ra reclama el Truco.</li>
+            <li>Si la <strong>2da baza</strong> va parda: el equipo que coronó la 1ra reclama el Truco.</li>
+            <li>Si la <strong>1ra y 2da</strong> van pardas: se resuelve en la 3ra baza de cartas.</li>
+            <li>Si <strong>todas las bazas</strong> concluyen pardas: se adjudica el Truco al equipo del jugador que ostenta la <strong>Mano</strong> (el dador es el Pie, el de su derecha es Mano, con máxima prioridad reglamentaria).</li>
+          </ul>
         </div>
       </div>
     </div>

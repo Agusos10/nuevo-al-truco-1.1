@@ -40,28 +40,28 @@ export default function TraditionalRulesGlossary() {
   const [activeTab, setActiveTab] = useState<TabType>('Glossary');
 
   return (
-    <div id="glossary_rules_panel" className="bg-white border border-[#d4d4c9] rounded-2xl p-5 shadow-felt">
+    <div id="glossary_rules_panel" className="bg-white border border-[#CBDFF2] rounded-2xl p-5 shadow-felt">
       {/* Component Title & Tab Selectors */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#d4d4c9]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5 pb-4 border-b border-[#CBDFF2]">
         <div>
-          <h2 className="text-xl font-serif font-bold text-[#5A5A40] flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-[#5A5A40]" />
+          <h2 className="text-xl font-serif font-bold text-[#74ACDF] flex items-center gap-2">
+            <BookOpen className="w-5 h-5 text-[#74ACDF]" />
             Códigos de Truco y Reglamento de Mesa
           </h2>
-          <p className="text-xs text-[#8a8a75]">
+          <p className="text-xs text-[#475569]">
             Familiarizate con el vocabulario tradicional ("La Mentira", "Rabón") y el orden reglamentario del reparto de cartas.
           </p>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex bg-[#edece3] p-1 rounded-xl border border-[#d4d4c9] shrink-0 overflow-x-auto max-w-full">
+        <div className="flex bg-[#EBF4FC] p-1 rounded-xl border border-[#CBDFF2] shrink-0 overflow-x-auto max-w-full">
           <button
             id="tab_rules_glossary"
             onClick={() => setActiveTab('Glossary')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all shrink-0 ${
               activeTab === 'Glossary'
-                ? 'bg-[#5A5A40] text-white shadow-sm'
-                : 'text-[#8a8a75] hover:text-[#5A5A40]'
+                ? 'bg-[#74ACDF] text-white shadow-sm'
+                : 'text-[#475569] hover:text-[#74ACDF]'
             }`}
           >
             Códigos y Jerga 🗣️
@@ -71,19 +71,19 @@ export default function TraditionalRulesGlossary() {
             onClick={() => setActiveTab('Roles')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all shrink-0 ${
               activeTab === 'Roles'
-                ? 'bg-[#5A5A40] text-white shadow-sm'
-                : 'text-[#8a8a75] hover:text-[#5A5A40]'
+                ? 'bg-[#74ACDF] text-white shadow-sm'
+                : 'text-[#475569] hover:text-[#74ACDF]'
             }`}
           >
-            Dador, Mano y Pie 🃏
+            Dador, Mano y Pie ⚔️
           </button>
           <button
             id="tab_rules_team"
             onClick={() => setActiveTab('Team')}
             className={`px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer transition-all shrink-0 ${
               activeTab === 'Team'
-                ? 'bg-[#5A5A40] text-white shadow-sm'
-                : 'text-[#8a8a75] hover:text-[#5A5A40]'
+                ? 'bg-[#74ACDF] text-white shadow-sm'
+                : 'text-[#475569] hover:text-[#74ACDF]'
             }`}
           >
             Señas de Equipo (4 y 6) 👥
@@ -100,18 +100,18 @@ export default function TraditionalRulesGlossary() {
               <div
                 id={`glossary_item_${index}`}
                 key={index}
-                className="bg-[#edece3]/25 hover:bg-[#edece3]/45 border border-[#d4d4c9] hover:border-[#5A5A40]/30 rounded-xl p-4 transition-all duration-200 flex items-start gap-3.5 group animate-fade-in"
+                className="bg-[#EBF4FC]/25 hover:bg-[#EBF4FC]/45 border border-[#CBDFF2] hover:border-[#74ACDF]/30 rounded-xl p-4 transition-all duration-200 flex items-start gap-3.5 group animate-fade-in"
               >
                 <div className={`p-2 rounded-lg shrink-0 ${
-                  isSpecialTerm ? 'bg-[#5A5A40]/10 text-[#5A5A40]' : 'bg-white border border-[#d4d4c9] text-stone-500'
+                  isSpecialTerm ? 'bg-[#74ACDF]/10 text-[#74ACDF]' : 'bg-white border border-[#CBDFF2] text-stone-500'
                 }`}>
                   <Award className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-serif font-bold text-[#424231] group-hover:text-[#5A5A40] transition-colors flex items-center gap-1.5">
+                  <h3 className="text-sm font-serif font-bold text-[#1E293B] group-hover:text-[#74ACDF] transition-colors flex items-center gap-1.5">
                     {item.term}
                     {isSpecialTerm && (
-                      <span className="text-[9px] bg-[#5A5A40]/10 text-[#5A5A40] px-1.5 rounded-full uppercase tracking-wider font-mono font-semibold">
+                      <span className="text-[9px] bg-[#74ACDF]/10 text-[#74ACDF] px-1.5 rounded-full uppercase tracking-wider font-mono font-semibold">
                         Especial Envido
                       </span>
                     )}
@@ -135,27 +135,27 @@ export default function TraditionalRulesGlossary() {
               <div
                 id={`role_rule_item_${idx}`}
                 key={idx}
-                className="bg-white border border-[#d4d4c9] rounded-xl p-4 flex items-start gap-3.5 animate-fade-in"
+                className="bg-white border border-[#CBDFF2] rounded-xl p-4 flex items-start gap-3.5 animate-fade-in"
               >
                 <div className={`p-2 rounded-lg shrink-0 ${
                   isMano 
-                    ? 'bg-[#5A5A40]/15 text-[#5A5A40]' 
+                    ? 'bg-[#74ACDF]/15 text-[#74ACDF]' 
                     : isPie 
-                    ? 'bg-[#5A5A40]/10 text-[#5A5A40]' 
-                    : 'bg-[#edece3] text-[#8a8a75]'
+                    ? 'bg-[#74ACDF]/10 text-[#74ACDF]' 
+                    : 'bg-[#EBF4FC] text-[#475569]'
                 }`}>
                   <MapPin className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-serif font-bold text-[#424231] flex items-center gap-2">
+                  <h3 className="text-sm font-serif font-bold text-[#1E293B] flex items-center gap-2">
                     {rule.title}
                     {isMano && (
-                      <span className="text-[9px] bg-[#5A5A40]/10 text-[#5A5A40] px-1.5 rounded-full uppercase font-mono font-semibold">
+                      <span className="text-[9px] bg-[#74ACDF]/10 text-[#74ACDF] px-1.5 rounded-full uppercase font-mono font-semibold">
                         Prioridad Absoluta ⭐️
                       </span>
                     )}
                     {isPie && (
-                      <span className="text-[9px] bg-[#edece3] text-[#5A5A40] px-1.5 rounded-full uppercase font-mono font-semibold border border-[#d4d4c9]">
+                      <span className="text-[9px] bg-[#EBF4FC] text-[#74ACDF] px-1.5 rounded-full uppercase font-mono font-semibold border border-[#CBDFF2]">
                         Estratega 🧠
                       </span>
                     )}
@@ -177,18 +177,18 @@ export default function TraditionalRulesGlossary() {
               <div
                 id={`team_comm_item_${index}`}
                 key={index}
-                className="bg-[#edece3]/25 hover:bg-[#edece3]/45 border border-[#d4d4c9] hover:border-[#5A5A40]/30 rounded-xl p-4 transition-all duration-200 flex items-start gap-3.5 group animate-fade-in"
+                className="bg-[#EBF4FC]/25 hover:bg-[#EBF4FC]/45 border border-[#CBDFF2] hover:border-[#74ACDF]/30 rounded-xl p-4 transition-all duration-200 flex items-start gap-3.5 group animate-fade-in"
               >
                 <div className={`p-2 rounded-lg shrink-0 ${
-                  isVeniVamos ? 'bg-[#5A5A40]/15 text-[#5A5A40]' : 'bg-white border border-[#d4d4c9] text-stone-500'
+                  isVeniVamos ? 'bg-[#74ACDF]/15 text-[#74ACDF]' : 'bg-white border border-[#CBDFF2] text-stone-500'
                 }`}>
                   <Users className="w-4.5 h-4.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-serif font-bold text-[#424231] group-hover:text-[#5A5A40] transition-colors flex items-center gap-1.5">
+                  <h3 className="text-sm font-serif font-bold text-[#1E293B] group-hover:text-[#74ACDF] transition-colors flex items-center gap-1.5">
                     {item.term}
                     {isVeniVamos && (
-                      <span className="text-[9px] bg-[#5A5A40]/10 text-[#5A5A40] px-1.5 rounded-full uppercase tracking-wider font-mono font-semibold">
+                      <span className="text-[9px] bg-[#74ACDF]/10 text-[#74ACDF] px-1.5 rounded-full uppercase tracking-wider font-mono font-semibold">
                         Clave de Equipo 🤝
                       </span>
                     )}
@@ -204,11 +204,11 @@ export default function TraditionalRulesGlossary() {
       )}
 
       {/* Rules Footer Alert Box */}
-      <div className="mt-4 bg-[#edece3]/35 border border-[#d4d4c9] rounded-xl p-4 flex items-start gap-3">
-        <Sparkles className="w-5 h-5 text-[#5A5A40] shrink-0 mt-0.5" />
+      <div className="mt-4 bg-[#EBF4FC]/35 border border-[#CBDFF2] rounded-xl p-4 flex items-start gap-3">
+        <Sparkles className="w-5 h-5 text-[#74ACDF] shrink-0 mt-0.5" />
         <div>
-          <h4 className="text-xs font-bold text-[#424231]">¿Cómo funciona una partida de cartas típica?</h4>
-          <p className="text-[11.5px] text-[#8a8a75] mt-1 leading-relaxed font-serif italic">
+          <h4 className="text-xs font-bold text-[#1E293B]">¿Cómo funciona una partida de cartas típica?</h4>
+          <p className="text-[11.5px] text-[#475569] mt-1 leading-relaxed font-serif italic">
             Se juegan 3 manos por ronda (primera, segunda y tercera mano) para acumular puntos (hasta alcanzar 15 o 30 totales para ganar la partida). En cada mano, cada jugador juega una de sus tres cartas boca arriba en la mesa. Ganar 2 de las 3 manos te otorga los puntos de Truco en juego. ¡Fácil de jugar pero lleno de trucos de psicología mental!
           </p>
         </div>
