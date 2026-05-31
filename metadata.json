@@ -1,0 +1,6 @@
+{
+  "name": "Asistente de Truco",
+  "description": "Una guía interactiva y calculadora de Truco. Aprende las reglas, calcula puntos de envido, consulta la jerarquía de cartas con sus señas correspondientes, y recibe consejos estratégicos en tiempo real con un entrenador de IA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
